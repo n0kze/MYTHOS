@@ -1,8 +1,7 @@
-name: Assemble MYTHOS video
+name: Verify MYTHOS cinematic
 on:
   push:
     branches: [mythos-transfer-211]
-    paths: ['transfer/part1']
 permissions:
   contents: write
 jobs:
