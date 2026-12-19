@@ -1,0 +1,21 @@
+name: Assemble MYTHOS video
+on:
+  push:
+    branches: [mythos-transfer-211]
+    paths: ['transfer/part1']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p assets
+          cat transfer/part0 transfer/part1 > assets/dawn.mp4
+          test "$(git hash-object assets/dawn.mp4)" = "13c32f156f8bb95c0ab9e9d3bb493bb5436f948a"
+          git add assets/dawn.mp4
+          git rm transfer/part0 transfer/part1
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Verify and assemble original cinematic"
+          git push origin HEAD:refs/heads/mythos-transfer-211
